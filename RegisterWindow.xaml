@@ -1,0 +1,135 @@
+﻿<Window x:Class="WpfApp1.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Реєстрація" Height="520" Width="420"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#F5F5F5">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Реєстрація"
+                   FontSize="24" FontWeight="Bold"
+                   Foreground="#2C3E50"
+                   HorizontalAlignment="Center" Margin="0,0,0,25"/>
+
+        <TextBlock Grid.Row="1" Text="Повне ім'я"
+                   Foreground="#7F8C8D" FontSize="12" Margin="0,0,0,4"/>
+        <Border Grid.Row="2" BorderBrush="#BDC3C7" BorderThickness="1"
+                CornerRadius="6" Background="White" Margin="0,0,0,15">
+            <TextBox x:Name="FullNameTextBox" Height="36"
+                     BorderThickness="0" Padding="10,0"
+                     VerticalContentAlignment="Center"
+                     FontSize="14" Background="Transparent"/>
+        </Border>
+
+        <TextBlock Grid.Row="3" Text="Логін"
+                   Foreground="#7F8C8D" FontSize="12" Margin="0,0,0,4"/>
+        <Border Grid.Row="4" BorderBrush="#BDC3C7" BorderThickness="1"
+                CornerRadius="6" Background="White" Margin="0,0,0,15">
+            <TextBox x:Name="LoginTextBox" Height="36"
+                     BorderThickness="0" Padding="10,0"
+                     VerticalContentAlignment="Center"
+                     FontSize="14" Background="Transparent"/>
+        </Border>
+
+        <TextBlock Grid.Row="5" Text="Пароль"
+                   Foreground="#7F8C8D" FontSize="12" Margin="0,0,0,4"/>
+        <Border Grid.Row="6" BorderBrush="#BDC3C7" BorderThickness="1"
+                CornerRadius="6" Background="White" Margin="0,0,0,15">
+            <PasswordBox x:Name="PasswordBox" Height="36"
+                         BorderThickness="0" Padding="10,0"
+                         VerticalContentAlignment="Center"
+                         FontSize="14" Background="Transparent"/>
+        </Border>
+
+        <TextBlock Grid.Row="7" Text="Телефон"
+                   Foreground="#7F8C8D" FontSize="12" Margin="0,0,0,4"/>
+        <Border Grid.Row="8" BorderBrush="#BDC3C7" BorderThickness="1"
+                CornerRadius="6" Background="White" Margin="0,0,0,20">
+            <TextBox x:Name="PhoneTextBox" Height="36"
+                     BorderThickness="0" Padding="10,0"
+                     VerticalContentAlignment="Center"
+                     FontSize="14" Background="Transparent"/>
+        </Border>
+
+        <Grid Grid.Row="9">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Зареєструватись"
+                    Height="38" FontSize="14" FontWeight="SemiBold"
+                    Foreground="White" BorderThickness="0" Cursor="Hand"
+                    Click="RegisterButton_Click">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="#3498DB"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="6">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#2980B9"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Grid.Column="2" Content="Скасувати"
+                    Height="38" FontSize="14" FontWeight="SemiBold"
+                    Foreground="#7F8C8D" BorderThickness="1" Cursor="Hand"
+                    Click="CancelButton_Click">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="White"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="6"
+                                            BorderBrush="#BDC3C7"
+                                            BorderThickness="1">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#ECF0F1"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+
+        <TextBlock x:Name="ErrorTextBlock" Grid.Row="9"
+                   Foreground="#E74C3C" HorizontalAlignment="Center"
+                   Margin="0,50,0,0" TextWrapping="Wrap"
+                   TextAlignment="Center" Width="300"/>
+    </Grid>
+</Window>

@@ -1,0 +1,346 @@
+﻿<Window x:Class="WpfApp1.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Туристична компанія - Адміністратор" Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="WelcomeTextBlock"
+                   FontSize="20" FontWeight="Bold"
+                   Foreground="#2C3E50"
+                   HorizontalAlignment="Center" Margin="0,10,0,15"/>
+
+        <TabControl Grid.Row="1" Background="#F5F5F5"
+                    BorderBrush="#BDC3C7" BorderThickness="1">
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="Background" Value="#ECF0F1"/>
+                    <Setter Property="Foreground" Value="#7F8C8D"/>
+                    <Setter Property="FontSize" Value="13"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="20,8"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#3498DB"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </TabControl.Resources>
+
+            <!-- Вкладка Тури -->
+            <TabItem Header="Тури">
+                <Grid Background="White" Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" BorderBrush="#BDC3C7" BorderThickness="1"
+                            CornerRadius="8" Margin="0,0,0,10">
+                        <DataGrid x:Name="ToursDataGrid"
+                                  AutoGenerateColumns="False" IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  BorderThickness="0" Background="White"
+                                  RowBackground="White" AlternatingRowBackground="#F8F9FA"
+                                  HorizontalGridLinesBrush="#ECF0F1"
+                                  VerticalGridLinesBrush="#ECF0F1"
+                                  Foreground="#2C3E50" FontSize="13">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#3498DB"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Назва" Binding="{Binding Title}" Width="150"/>
+                                <DataGridTextColumn Header="Країна" Binding="{Binding Country}" Width="100"/>
+                                <DataGridTextColumn Header="Ціна" Binding="{Binding Price}" Width="80"/>
+                                <DataGridTextColumn Header="Початок" Binding="{Binding DateStart}" Width="90"/>
+                                <DataGridTextColumn Header="Кінець" Binding="{Binding DateEnd}" Width="90"/>
+                                <DataGridTextColumn Header="Готель" Binding="{Binding Hotel}" Width="130"/>
+                                <DataGridTextColumn Header="Місць" Binding="{Binding SeatsLeft}" Width="60"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+
+                    <Grid Grid.Row="1" Margin="0,0,0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" BorderBrush="#BDC3C7" BorderThickness="1"
+                                CornerRadius="6" Background="White" Margin="2">
+                            <TextBox x:Name="TourTitleBox" Height="34" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"
+                                     FontSize="13" Background="Transparent"
+                                     Tag="Назва туру" Foreground="Gray" Text="Назва туру"
+                                     GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                        </Border>
+                        <Border Grid.Column="1" BorderBrush="#BDC3C7" BorderThickness="1"
+                                CornerRadius="6" Background="White" Margin="2">
+                            <TextBox x:Name="TourCountryBox" Height="34" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"
+                                     FontSize="13" Background="Transparent"
+                                     Tag="Країна" Foreground="Gray" Text="Країна"
+                                     GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                        </Border>
+                        <Border Grid.Column="2" BorderBrush="#BDC3C7" BorderThickness="1"
+                                CornerRadius="6" Background="White" Margin="2">
+                            <TextBox x:Name="TourPriceBox" Height="34" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"
+                                     FontSize="13" Background="Transparent"
+                                     Tag="Ціна" Foreground="Gray" Text="Ціна"
+                                     GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                        </Border>
+                        <Border Grid.Column="3" BorderBrush="#BDC3C7" BorderThickness="1"
+                                CornerRadius="6" Background="White" Margin="2">
+                            <TextBox x:Name="TourHotelBox" Height="34" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"
+                                     FontSize="13" Background="Transparent"
+                                     Tag="Готель" Foreground="Gray" Text="Готель"
+                                     GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                        </Border>
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" BorderBrush="#BDC3C7" BorderThickness="1"
+                                CornerRadius="6" Background="White" Margin="2">
+                            <TextBox x:Name="TourDateStartBox" Height="34" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"
+                                     FontSize="12" Background="Transparent"
+                                     Tag="Дата початку (рррр-мм-дд)" Foreground="Gray"
+                                     Text="Дата початку (рррр-мм-дд)"
+                                     GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                        </Border>
+                        <Border Grid.Column="1" BorderBrush="#BDC3C7" BorderThickness="1"
+                                CornerRadius="6" Background="White" Margin="2">
+                            <TextBox x:Name="TourDateEndBox" Height="34" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"
+                                     FontSize="12" Background="Transparent"
+                                     Tag="Дата кінця (рррр-мм-дд)" Foreground="Gray"
+                                     Text="Дата кінця (рррр-мм-дд)"
+                                     GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                        </Border>
+                        <Border Grid.Column="2" BorderBrush="#BDC3C7" BorderThickness="1"
+                                CornerRadius="6" Background="White" Margin="2">
+                            <TextBox x:Name="TourSeatsBox" Height="34" BorderThickness="0"
+                                     Padding="8,0" VerticalContentAlignment="Center"
+                                     FontSize="13" Background="Transparent"
+                                     Tag="Кількість місць" Foreground="Gray"
+                                     Text="Кількість місць"
+                                     GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                        </Border>
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="2">
+                            <Button Content="Додати" Height="34" Margin="0,0,5,0"
+                                    Padding="15,0" Cursor="Hand"
+                                    FontSize="13" FontWeight="SemiBold"
+                                    Foreground="White" BorderThickness="0"
+                                    Click="AddTourButton_Click">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="#27AE60"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#219A52"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Content="Видалити" Height="34"
+                                    Padding="15,0" Cursor="Hand"
+                                    FontSize="13" FontWeight="SemiBold"
+                                    Foreground="White" BorderThickness="0"
+                                    Click="DeleteTourButton_Click">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="#E74C3C"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}"
+                                                            CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#C0392B"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Користувачі -->
+            <TabItem Header="Користувачі">
+                <Grid Background="White" Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" BorderBrush="#BDC3C7" BorderThickness="1"
+                            CornerRadius="8" Margin="0,0,0,10">
+                        <DataGrid x:Name="UsersDataGrid"
+                                  AutoGenerateColumns="False" IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  BorderThickness="0" Background="White"
+                                  RowBackground="White" AlternatingRowBackground="#F8F9FA"
+                                  HorizontalGridLinesBrush="#ECF0F1"
+                                  VerticalGridLinesBrush="#ECF0F1"
+                                  Foreground="#2C3E50" FontSize="13">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#3498DB"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding UserId}" Width="40"/>
+                                <DataGridTextColumn Header="Логін" Binding="{Binding Login}" Width="100"/>
+                                <DataGridTextColumn Header="Повне ім'я" Binding="{Binding FullName}" Width="150"/>
+                                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="120"/>
+                                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="150"/>
+                                <DataGridTextColumn Header="Роль" Binding="{Binding Role}" Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+
+                    <Button Grid.Row="1" Content="Видалити користувача"
+                            Height="36" Padding="20,0"
+                            HorizontalAlignment="Left" Cursor="Hand"
+                            FontSize="13" FontWeight="SemiBold"
+                            Foreground="White" BorderThickness="0"
+                            Click="DeleteUserButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="#E74C3C"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#C0392B"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Бронювання -->
+            <TabItem Header="Бронювання">
+                <Border BorderBrush="#BDC3C7" BorderThickness="1"
+                        CornerRadius="8" Margin="5" Background="White">
+                    <DataGrid x:Name="AllBookingsDataGrid"
+                              AutoGenerateColumns="False" IsReadOnly="True"
+                              BorderThickness="0" Background="White"
+                              RowBackground="White" AlternatingRowBackground="#F8F9FA"
+                              HorizontalGridLinesBrush="#ECF0F1"
+                              VerticalGridLinesBrush="#ECF0F1"
+                              Foreground="#2C3E50" FontSize="13">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#3498DB"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="10,8"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Клієнт" Binding="{Binding ClientName}" Width="150"/>
+                            <DataGridTextColumn Header="Тур" Binding="{Binding TourTitle}" Width="150"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding BookingDate}" Width="100"/>
+                            <DataGridTextColumn Header="Осіб" Binding="{Binding PeopleCount}" Width="60"/>
+                            <DataGridTextColumn Header="Сума" Binding="{Binding TotalPrice}" Width="90"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+
+        </TabControl>
+
+        <Button Grid.Row="2" Content="Вийти"
+                Width="100" Height="36"
+                HorizontalAlignment="Right"
+                Cursor="Hand" FontSize="13"
+                Foreground="#7F8C8D"
+                Click="LogoutButton_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Background" Value="White"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="6"
+                                        BorderBrush="#BDC3C7"
+                                        BorderThickness="1">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#ECF0F1"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+    </Grid>
+</Window>
